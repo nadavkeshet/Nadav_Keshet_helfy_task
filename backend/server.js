@@ -99,7 +99,7 @@ app.put('/api/tasks/:id', (req, res) => {
   if (completed !== undefined) task.completed = completed;
 
   res.json(task);
-
+  });
   app.delete('/api/tasks/:id', (req, res) => {
    const deleteId=Number(req.params.id);
    const index= tasks.findIndex(task=>task.id===deleteId);
@@ -109,6 +109,16 @@ app.put('/api/tasks/:id', (req, res) => {
   tasks.splice(index, 1);
   res.status(204).send();
 });
+app.patch('/api/tasks/:id/toggle', (req, res) => {
+  const patchId=Number(req.params.id);
+  const task = tasks.find(task => task.id===patchId);
+  if (!task) {
+    return res.status(404).json({ error: 'Task not found' });
+  }
+
+  task.completed = !task.completed;
+  res.json(task);
 });
+
 
   
