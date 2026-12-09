@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import TaskItem from './components/TaskItem';
+import TaskList from './components/TaskList';
 import './App.css';
 
 function App() {
@@ -29,13 +29,10 @@ function App() {
   }
 
   return (
-    <div>
-      <h1>Task Manager</h1>
-      {tasks.length === 0 && <p>No tasks yet</p>}
-      {tasks.map(task => (
-        <TaskItem key={task.id} task={task} />
-      ))}
-    </div>
+  <div>
+  <h1>Task Manager</h1>
+  <TaskList tasks={tasks} />
+</div>
   );
 }
 
