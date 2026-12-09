@@ -23,3 +23,22 @@ export function createTask(task) {
       return response.json();
     });
 }
+
+export function toggleTask(id) {
+  return fetch(API_BASE_URL + '/tasks/' + id + '/toggle', { method: 'PATCH' })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Failed to update task');
+      }
+      return response.json();
+    });
+}
+
+export function deleteTask(id) {
+  return fetch(API_BASE_URL + '/tasks/' + id, { method: 'DELETE' })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Failed to delete task');
+      }
+    });
+}

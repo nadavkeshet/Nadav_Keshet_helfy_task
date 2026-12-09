@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import TaskList from './components/TaskList';
 import './styles/App.css';
 import TaskForm from './components/TaskForm';
-import { getTasks } from './services/api';
+import { getTasks, toggleTask, deleteTask } from './services/api';
 
 function App() {
   const [tasks, setTasks] = useState([]);
@@ -18,6 +18,25 @@ function App() {
   function handleAdd(newTask) {
   setTasks([...tasks, newTask]);
 }
+function handleToggle(id) {
+  toggleTask(id)
+    .then(updatedTask => {
+      setTasks(tasks.map(task => (task.id === id ? updatedTask : task)));
+    })
+    .catch(() => alert('Could not update task'));
+}
+
+function handleDelete(id) {
+  if (!window.confirm('Are you sure you want to delete this task?')) {
+    return;
+  }
+
+  deleteTask(id)
+    .then(() => {
+      setTasks(tasks.filter(task => task.id !== id));
+    })
+    .catch(() => alert('Could not delete task'));
+}
 
   if (loading) {
     return <p>Loading tasks...</p>;
@@ -31,8 +50,8 @@ function App() {
   <div>
   <h1>Task Manager</h1>
   <TaskForm onAdd={handleAdd} />
-  <TaskList tasks={tasks} />
-</div>
+  <TaskList tasks={tasks} onToggle={handleToggle} onDelete={handleDelete} />
+  </div>
   );
 }
 
