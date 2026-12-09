@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { createTask } from '../services/api';
 
 function TaskForm({ onAdd }) {
   const [title, setTitle] = useState('');
@@ -14,17 +15,7 @@ function TaskForm({ onAdd }) {
       return;
     }
 
-    fetch('http://localhost:4000/api/tasks', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title, description, priority }),
-    })
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Failed to create task');
-        }
-        return response.json();
-      })
+    createTask({ title, description, priority })
       .then(newTask => {
         onAdd(newTask);
         setTitle('');

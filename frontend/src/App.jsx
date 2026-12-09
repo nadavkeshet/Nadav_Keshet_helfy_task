@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import TaskList from './components/TaskList';
-import './App.css';
+import './styles/App.css';
 import TaskForm from './components/TaskForm';
+import { getTasks } from './services/api';
 
 function App() {
   const [tasks, setTasks] = useState([]);
@@ -9,13 +10,7 @@ function App() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch('http://localhost:4000/api/tasks')
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Server returned an error');
-        }
-        return response.json();
-      })
+    getTasks()
       .then(data => setTasks(data))
       .catch(() => setError('Could not load tasks. Is the server running?'))
       .finally(() => setLoading(false));
