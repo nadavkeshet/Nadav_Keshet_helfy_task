@@ -22,6 +22,29 @@ app.use(express.json());
 let tasks = [];
 let nextId = 1;
 
+function validateTask(body, isNewTask) {
+  const { title, description, priority, completed } = body;
+
+  if (isNewTask || title !== undefined) {
+    if (typeof title !== 'string' || title.trim() === '') {
+      return 'Title is required';
+    }
+  }
+
+  if (description !== undefined && typeof description !== 'string') {
+    return 'Description must be text';
+  }
+
+  if (priority !== undefined && !VALID_PRIORITIES.includes(priority)) {
+    return `Priority must be one of: ${VALID_PRIORITIES.join(', ')}`;
+  }
+
+  if (completed !== undefined && typeof completed !== 'boolean') {
+    return 'Completed must be true or false';
+  }
+
+  return null;
+}
 app.get('/api/tasks', (req, res) => {
   res.json(tasks);
 });
@@ -55,3 +78,26 @@ app.post('/api/tasks', (req, res) => {
 app.listen(PORT, () => {
   console.log('Server running on http://localhost:' + PORT);
 });
+app.put('/api/tasks/:id', (req, res) => {
+  const putId=Number(req.params.id);
+  const task = tasks.find(task => task.id===putId);
+  if(!task){
+    return res.status(404).json({ error: 'No task is matching' });
+  }
+    const body = req.body || {};
+
+  const error = validateTask(body, false);
+  if (error) {
+    return res.status(400).json({ error });
+  }
+
+  
+  const { title, description, priority, completed } = body;
+  if (title !== undefined) task.title = title.trim();
+  if (description !== undefined) task.description = description.trim();
+  if (priority !== undefined) task.priority = priority;
+  if (completed !== undefined) task.completed = completed;
+
+  res.json(task);
+});
+  
